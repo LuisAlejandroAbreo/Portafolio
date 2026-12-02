@@ -1,66 +1,51 @@
-# 🎯 One-Page Professional Portfolio
+# Portafolio de Luis Alejandro Abreo
 
-[![Deploy to GitHub Pages](https://img.shields.io/badge/Deployment-GitHub%20Pages-blue?style=for-the-badge&logo=github&logoColor=white)](https://github.com/)
-[![Aesthetic & Responsive](https://img.shields.io/badge/Design-Responsive%20%7C%20Semantic-emerald?style=for-the-badge)](https://github.com/)
-[![Conventional Commits](https://img.shields.io/badge/Conventional%20Commits-1.0.0-yellow.svg?style=for-the-badge)](https://conventionalcommits.org)
+Portafolio personal de una sola página, hecho con HTML, CSS y JavaScript sin frameworks.
 
-Esta es mi **One-Page Portfolio**, una carta de presentación técnica diseñada y desarrollada bajo los más altos estándares de calidad web. El objetivo principal de este proyecto es demostrar habilidades sólidas en arquitectura de software frontend, diseño adaptativo (*Mobile-First*), optimización de rendimiento y buenas prácticas de desarrollo colaborativo.
+🔗 **En vivo:** https://luisalejandroabreo.github.io/Portafolio/
 
----
+## Qué incluye
 
-## 🚀 Características Clave del Proyecto
+- **Hero** con presentación, enlaces a redes y una clase Java que se escribe sola.
+- **Sobre mí** con rol actual (Lean Solutions Group) y formación (Campuslands).
+- **Stack** agrupado por área; lo marcado en ámbar es lo más reciente: Java, Spring Boot, Spring Security y Maven.
+- **Proyectos**: tres destacados de Java y Spring Boot (Minga, Directorio de Funcionarios y ERP Little Horizons) y un índice con filtros (Datos e IA, Web, Python).
+- **Trayectoria** en línea de tiempo.
+- **GitHub** con repositorios y seguidores en vivo desde la API pública.
+- **Contacto** con formulario que abre el correo con el mensaje listo.
+- SEO y compartir: metadatos Open Graph y datos estructurados (JSON-LD).
+- Accesibilidad: enlace para saltar al contenido, foco visible, menú móvil con teclado y respeto a `prefers-reduced-motion`.
 
-### 📱 Diseño Adaptativo & UI/UX Pulido (Responsive)
-* **Enfoque Mobile-First:** Desarrollado con breakpoints estratégicos para garantizar una visualización impecable en dispositivos móviles, tablets y pantallas de escritorio/4K.
-* **Contraste Accesible:** Paleta de colores cuidadosamente seleccionada con tonos sofisticados y desaturados que garantizan una alta legibilidad (cumpliendo con pautas WCAG) y evitan la fatiga visual.
+## Estructura
 
-### 🔌 Rendimiento & Optimización Extrema
-* **Imágenes Optimizadas:** Uso de formatos modernos de alta compresión y carga diferida (*lazy loading*) para asegurar un tiempo de interactividad (TTI) ultra rápido.
-* **Arquitectura Semántica (HTML5):** Estructura de código limpia y lógica utilizando etiquetas semánticas (`<header>`, `<main>`, `<section>`, `<article>`, `<footer>`) que benefician el SEO y la accesibilidad técnica.
+```
+├── index.html
+├── style.css
+├── script.js
+└── assets/
+    └── FOTO.png
+```
 
-### 🗺️ Navegabilidad Intuitiva
-* Flujo de usuario fluido sin fricciones mediante menús interactivos, botones de acción claros (*Call to Action*) y transiciones suaves para una experiencia de usuario (UX) de nivel premium.
+## Ejecutar en local
 
----
+Abre `index.html` en el navegador, o sirve la carpeta con cualquier servidor estático:
 
-## 🛠️ Stack Tecnológico
+```bash
+python3 -m http.server 8000
+```
 
-* **Estructura:** HTML5 Semántico
-* **Estilos & Layout:** CSS3 Avanzado (Variables nativas, Flexbox/Grid nativo por componentes)
-* **Control de Versiones & Despliegue:** Git, GitHub, GitHub Pages
+## Cómo personalizarlo
 
----
+- **Proyectos nuevos:** copia un bloque `<article class="row">` en `index.html` y ajusta `data-cat` (`datos`, `web` o `python`) para que el filtro lo detecte.
+- **Enlaces de los proyectos Java:** busca `Ver en GitHub` y reemplaza la dirección por la del repositorio de cada uno.
+- **LinkedIn:** reemplaza `https://www.linkedin.com/` por la dirección de tu perfil (aparece en el hero y en Contacto).
+- **Colores:** están en las variables de `:root` al inicio de `style.css`.
 
-## 📈 Flujo de Trabajo y Buenas Prácticas
+## Despliegue
 
-Este repositorio sigue rigurosamente estándares profesionales de desarrollo que facilitan la escalabilidad del código y la revisión por parte de reclutadores:
+El sitio se publica con GitHub Pages desde la rama `main` (Settings → Pages).
 
-### 🌿 Git Flow Utilizado
-* `main` / `master`: Código de producción completamente estable y desplegado.
-* `develop`: Rama de integración para pruebas de las características desarrolladas.
-* `feature/*`: Ramas independientes utilizadas para la creación de componentes específicos (ej. `feature/hero-section`, `feature/responsive-nav`).
+## Contacto
 
-### 💬 Historial de Commits (Conventional Commits)
-Se implementó el estándar de **Conventional Commits** combinado con emojis explicativos para mantener un historial limpio, legible y profesional:
-
-* `feat(ui): ✨ add fully responsive navigation bar`
-* `fix(perf): ⚡ optimize background images format and sizes`
-* `docs(readme): 📝 create comprehensive high-quality documentation`
-* `style(theme): 🎨 adjust color contrast ratios for accessibility compliance`
-
----
-
-## 📦 Despliegue en Línea
-
-El proyecto se encuentra compilado, optimizado y desplegado en producción a través de **GitHub Pages**. Puedes ver el resultado final haciendo clic en el siguiente enlace:
-
-🔗 **[Visitar el Portafolio en Vivo](https://luisalejandroabreo.github.io/Portafolio/)**
-
----
-
-## 👥 Contacto & Conectividad
-
-Si eres reclutador o desarrollador y quieres conocer más sobre mi perfil técnico o discutir oportunidades de colaboración:
-
-* **GitHub:** [Luis Alejandro Abreo Carrillo](https://github.com/LuisAlejandroAbreo)
-* **Email:** alejandro.abreo39@gmail.com
+- GitHub: [LuisAlejandroAbreo](https://github.com/LuisAlejandroAbreo)
+- Correo: alejandro.abreo39@gmail.com
