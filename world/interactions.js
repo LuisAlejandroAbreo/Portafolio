@@ -1,3 +1,4 @@
+import {renderGitHub} from './github-api.js';
 import { portfolioData } from "./portfolio-data.js";
 function renderContent(data){
  const root=document.querySelector('#station-content');root.replaceChildren();
@@ -18,10 +19,13 @@ export function nearestStation(zones, position, radius=2.8){
 }
 export function createInteractions(zones, player, clearKeys){
  const dialog=document.querySelector('#station-dialog'), button=document.querySelector('#interact'), hint=document.querySelector('#hint'), progress=document.querySelector('#discovered'), list=document.querySelector('#station-list');
- const visited=new Set(); let near=null, lastFocus=null;
+ const visited=new Set();try{for(const i of JSON.parse(localStorage.getItem("luis-world-visited-v1")||"[]"))if(Number.isInteger(i)&&i>=0&&i<zones.length)visited.add(i)}catch{}
+ function save(){try{localStorage.setItem("luis-world-visited-v1",JSON.stringify([...visited]))}catch{}}
+ let toastTimer;function toast(text){const el=document.querySelector("#achievement");el.textContent=text;el.hidden=false;clearTimeout(toastTimer);toastTimer=setTimeout(()=>el.hidden=true,4000)}
+ document.querySelector("#reset-progress").onclick=()=>{visited.clear();save();renderProgress();toast("Progreso reiniciado")}; let near=null, lastFocus=null;
  function renderProgress(){progress.textContent=`${visited.size} / ${zones.length} estaciones descubiertas`;list.replaceChildren();zones.forEach(([name],i)=>{const li=document.createElement('li');li.textContent=`${visited.has(i)?'✓':'○'} ${name}`;list.append(li);});}
  function update(){near=nearestStation(zones,player.position);button.hidden=!near;hint.textContent=near?`${near.name} · Pulsa E para explorar`:'Acércate a la entrada luminosa de una estación';}
- function open(){if(dialog.open||!near)return;clearKeys();lastFocus=document.activeElement;visited.add(near.index);renderProgress();const data=portfolioData[near.index];const {title,description}=data;renderContent(data);dialog.style.setProperty('--accent','#'+near.color.toString(16).padStart(6,'0'));document.querySelector('#station-title').textContent=near.name;document.querySelector('#station-subtitle').textContent=title;document.querySelector('#station-description').textContent=description;dialog.showModal();}
+ function open(){if(dialog.open||!near)return;clearKeys();lastFocus=document.activeElement;const fresh=!visited.has(near.index);visited.add(near.index);save();renderProgress();if(fresh)toast(visited.size===zones.length?"¡Exploración completa!":"Estación descubierta: "+near.name);const data=portfolioData[near.index];const {title,description}=data;renderContent(data);if(near.index===3)renderGitHub(document.querySelector("#station-content"));dialog.style.setProperty('--accent','#'+near.color.toString(16).padStart(6,'0'));document.querySelector('#station-title').textContent=near.name;document.querySelector('#station-subtitle').textContent=title;document.querySelector('#station-description').textContent=description;dialog.showModal();}
  button.addEventListener('click',open);document.querySelector('#close-station').addEventListener('click',()=>dialog.close());dialog.addEventListener('close',()=>{clearKeys();if(lastFocus?.isConnected)lastFocus.focus();});
  addEventListener('keydown',e=>{if(e.key.toLowerCase()==='e'&&!e.repeat&&!dialog.open&&near){e.preventDefault();open();}});
  renderProgress();update();return {update,isOpen:()=>dialog.open};
