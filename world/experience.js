@@ -17,6 +17,7 @@ export async function boot(){
  $('menu-open').onclick=()=>{engine?.clearMovement();welcome.showModal()};
  $('start-world').onclick=()=>{if(engine)welcome.close()};
  welcome.addEventListener('cancel',e=>{if(!engine)e.preventDefault()});
+ if(new URLSearchParams(location.search).get('mode')==='quick')openQuick();
  try{engine=await import('./main.js');engine.setQuality(quality.value);$('load-status').textContent='Ciudad preparada';$('start-world').disabled=false;}
  catch(e){$('load-status').textContent='El mundo 3D no está disponible. Puedes consultar toda la información en Acceso rápido.';console.error(e)}
 }

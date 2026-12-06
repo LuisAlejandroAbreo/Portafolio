@@ -49,3 +49,35 @@ El sitio se publica con GitHub Pages desde la rama `main` (Settings → Pages).
 
 - GitHub: [LuisAlejandroAbreo](https://github.com/LuisAlejandroAbreo)
 - Correo: alejandro.abreo39@gmail.com
+
+## Cyber Developer City (v1.0)
+
+Experiencia opcional en `world/index.html`, con seis estaciones, personaje procedural, cámara orbital, colisiones, minimapa, progreso local, GitHub REST API y calidad gráfica configurable. Acceso directo: `world/index.html?mode=quick`.
+
+### Arquitectura
+
+```mermaid
+flowchart TD
+ A[Portafolio clásico] --> B[experience.js]
+ B --> C[main.js / Three.js]
+ B --> D[interactions.js]
+ C --> E[player.js / camera.js / city.js]
+ C --> F[hud.js]
+ C --> D
+ D --> G[portfolio-data.js]
+ D --> H[github-api.js]
+```
+
+### Ejecución y publicación
+
+Usa Live Server o `python -m http.server 8000` desde la raíz. Abre `http://localhost:8000/`. No se requiere compilación ni tokens. Three.js 0.170.0 se carga desde jsDelivr; GitHub aplica límites a las solicitudes públicas. Si WebGL falla, usa el acceso rápido o el portafolio clásico.
+
+En GitHub Pages selecciona Deploy from a branch, `main`, `/ (root)`. Verifica la página principal y `/Portafolio/world/` después del despliegue. No publiques credenciales.
+
+### Controles
+
+WASD/flechas, Shift para correr, arrastrar para cámara, rueda para zoom, R para restablecer, E para interactuar, Escape para cerrar. También hay controles táctiles.
+
+### Mantenimiento
+
+Actualiza `world/portfolio-data.js` para el catálogo 3D y `index.html` para el clásico. El progreso y la calidad se guardan localmente en el navegador.
