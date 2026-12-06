@@ -1,0 +1,7 @@
+export function createHUD(zones,player){
+ const canvas=document.querySelector('#minimap'),ctx=canvas.getContext('2d'),select=document.querySelector('#destination'),status=document.querySelector('#route-status');
+ zones.forEach(([name],i)=>select.add(new Option(name,String(i))));select.value='1';
+ const map=v=>90+v*2.65;
+ function update(){ctx.clearRect(0,0,180,180);ctx.fillStyle='#101f30';ctx.fillRect(0,0,180,180);ctx.strokeStyle='#294354';ctx.lineWidth=1;for(let i=10;i<180;i+=20){ctx.beginPath();ctx.moveTo(i,0);ctx.lineTo(i,180);ctx.moveTo(0,i);ctx.lineTo(180,i);ctx.stroke()}const target=zones[Number(select.value)];if(select.value!==''&&target){const x=target[1],z=target[2]+(target[2]<0?4.3:-4.3);ctx.strokeStyle='#fff';ctx.setLineDash([3,4]);ctx.beginPath();ctx.moveTo(map(player.position.x),map(player.position.z));ctx.lineTo(map(x),map(z));ctx.stroke();ctx.setLineDash([]);status.textContent=`${Math.hypot(player.position.x-x,player.position.z-z).toFixed(1)} u · rumbo directo`;}else status.textContent='Exploración libre';zones.forEach(([name,x,z,c],i)=>{ctx.fillStyle='#'+c.toString(16).padStart(6,'0');ctx.fillRect(map(x)-8,map(z)-8,16,16);ctx.fillStyle='#081522';ctx.font='bold 11px system-ui';ctx.textAlign='center';ctx.fillText(String(i+1),map(x),map(z)+4)});ctx.fillStyle='#fff';ctx.beginPath();ctx.arc(map(player.position.x),map(player.position.z),4,0,Math.PI*2);ctx.fill();}
+ return {update};
+}

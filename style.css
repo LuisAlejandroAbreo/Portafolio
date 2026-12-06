@@ -444,3 +444,16 @@ h2 {
   *, *::before, *::after { animation: none !important; transition: none !important; }
   .js .code-body .ln { width: auto; }
 }
+
+/* Cyber Developer City integration */
+.btn-world{border:1px solid var(--teal);color:var(--teal);background:transparent}
+.btn-world:hover{background:var(--teal);color:var(--ink)}
+.world-feature{background:var(--ink);border-block:1px solid #294354}
+.world-feature-grid{display:grid;grid-template-columns:1fr 1fr;gap:3rem;align-items:center}
+.world-feature h2{font-size:clamp(1.8rem,4vw,3rem);line-height:1.15;margin:.6rem 0 1rem}
+.world-feature p{color:var(--muted);margin-bottom:1.25rem}
+.world-feature .world-kicker{color:var(--teal);font: .8rem monospace;letter-spacing:.12em}
+.world-feature img{width:100%;height:auto;border:1px solid #294354;border-radius:16px}
+.world-direct{display:block;margin-top:1rem;color:var(--teal);text-decoration:underline}
+.world-feature .world-note{font-size:.85rem;margin-top:1rem}
+@media(max-width:760px){.world-feature-grid{grid-template-columns:1fr;gap:1.5rem}}
