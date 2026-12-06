@@ -1,0 +1,15 @@
+import * as THREE from 'https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js';
+export function createPlayer(scene){
+ const root=new THREE.Group(), body=new THREE.Group();root.add(body);scene.add(root);
+ const armor=new THREE.MeshStandardMaterial({color:0x26394b,metalness:.65,roughness:.35}), dark=new THREE.MeshStandardMaterial({color:0x101a27}), neon=new THREE.MeshStandardMaterial({color:0x19d3bc,emissive:0x19d3bc,emissiveIntensity:1.6});
+ function part(parent,w,h,d,x,y,z,material=armor){const m=new THREE.Mesh(new THREE.BoxGeometry(w,h,d),material);m.position.set(x,y,z);parent.add(m);return m;}
+ function joint(parent,x,y,z){const g=new THREE.Group();g.position.set(x,y,z);parent.add(g);return g;}
+ part(body,.65,.28,.42,0,.94,0,dark);part(body,.85,.65,.5,0,1.38,0);part(body,.45,.1,.04,0,1.48,-.27,neon);part(body,.42,.55,.22,0,1.4,.34,dark);part(body,.22,.15,.24,0,1.79,0,dark);
+ const head=joint(body,0,1.85,0);part(head,.62,.55,.58,0,.23,0);part(head,.53,.17,.045,0,.27,-.31,neon);part(head,.09,.23,.34,-.34,.23,0,dark);part(head,.09,.23,.34,.34,.23,0,dark);
+ const arms=[],legs=[];
+ for(const side of [-1,1]){const arm=joint(body,side*.53,1.63,0);part(arm,.29,.27,.37,0,-.08,0);part(arm,.22,.37,.25,0,-.29,0,dark);const elbow=joint(arm,0,-.46,0);part(elbow,.25,.32,.28,0,-.15,0);part(elbow,.12,.07,.03,0,-.16,-.155,neon);part(elbow,.21,.18,.23,0,-.38,0,dark);arms.push({arm,elbow});const hip=joint(body,side*.22,.94,0);part(hip,.32,.42,.35,0,-.21,0);const knee=joint(hip,0,-.44,0);part(knee,.29,.34,.31,0,-.18,0);part(knee,.28,.15,.48,0,-.425,-.08,dark);legs.push({hip,knee});}
+ const canvas=document.createElement('canvas');canvas.width=64;canvas.height=64;const ctx=canvas.getContext('2d'),g=ctx.createRadialGradient(32,32,2,32,32,32);g.addColorStop(0,'rgba(0,0,0,.65)');g.addColorStop(1,'rgba(0,0,0,0)');ctx.fillStyle=g;ctx.fillRect(0,0,64,64);const shadow=new THREE.Mesh(new THREE.PlaneGeometry(2,2),new THREE.MeshBasicMaterial({map:new THREE.CanvasTexture(canvas),transparent:true,depthWrite:false}));shadow.rotation.x=-Math.PI/2;shadow.position.y=.025;root.add(shadow);
+ let phase=0,blend=0,runBlend=0;
+ function update(dt,moving,running,direction){const k=1-Math.exp(-12*dt);blend=THREE.MathUtils.lerp(blend,moving?1:0,k);runBlend=THREE.MathUtils.lerp(runBlend,running&&moving?1:0,k);phase+=dt*(9+runBlend*6);if(direction.lengthSq()){const target=Math.atan2(-direction.x,-direction.z);const delta=Math.atan2(Math.sin(target-body.rotation.y),Math.cos(target-body.rotation.y));body.rotation.y+=delta*k;}body.position.y=.025*Math.sin(phase*.35)*(1-blend)+Math.abs(Math.sin(phase))*.09*blend;body.rotation.x=-.12*runBlend;legs.forEach(({hip,knee},i)=>{const s=Math.sin(phase+i*Math.PI);hip.rotation.x=s*(.48+.32*runBlend)*blend;knee.rotation.x=Math.max(0,-s)*(.45+.35*runBlend)*blend;});arms.forEach(({arm,elbow},i)=>{arm.rotation.x=-Math.sin(phase+i*Math.PI)*(.45+.35*runBlend)*blend;elbow.rotation.x=-.15-.55*runBlend;});head.rotation.y=.06*Math.sin(phase*.22)*(1-blend);}
+ return {root,update};
+}
