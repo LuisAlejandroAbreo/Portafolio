@@ -1,11 +1,13 @@
-const descriptions = [
- ['Sobre mí','Conoce el perfil profesional y los objetivos del desarrollador.'],
- ['Proyectos','Explora proyectos, decisiones técnicas y soluciones desarrolladas.'],
- ['Tecnologías','Descubre las habilidades de frontend, backend y bases de datos.'],
- ['GitHub','Consulta repositorios y evidencias de desarrollo.'],
- ['Trayectoria','Conoce la formación y evolución profesional.'],
- ['Contacto','Encuentra los canales de contacto profesional.']
-];
+import { portfolioData } from "./portfolio-data.js";
+function renderContent(data){
+ const root=document.querySelector('#station-content');root.replaceChildren();
+ const add=(parent,tag,text)=>{const el=document.createElement(tag);if(text)el.textContent=text;parent.append(el);return el;};
+ const link=(parent,item)=>{const a=add(parent,'a',item.title);a.href=item.url;a.target='_blank';a.rel='noopener noreferrer';a.className='portfolio-link';};
+ if(data.photo){const img=add(root,'img');img.src=data.photo;img.alt='Retrato de Luis Alejandro Abreo';img.className='profile-photo';img.onerror=()=>img.remove();}
+ for(const text of data.intro||[])add(root,'p',text);
+ for(const item of data.cards||[]){const card=add(root,'article');card.className='portfolio-card';add(card,'h4',item.title);if(item.description)add(card,'p',item.description);for(const fact of item.facts||[])add(card,'p',fact);if(item.tags?.length){const tags=add(card,'div');tags.className='portfolio-tags';for(const tag of item.tags)add(tags,'span',tag);}if(item.url)link(card,{title:'Ver código en GitHub',url:item.url});}
+ for(const item of data.links||[])link(root,item);
+}
 export function nearestStation(zones, position, radius=2.8){
  let best=null, distance=radius;
  zones.forEach(([name,x,z,color],index)=>{
@@ -19,7 +21,7 @@ export function createInteractions(zones, player, clearKeys){
  const visited=new Set(); let near=null, lastFocus=null;
  function renderProgress(){progress.textContent=`${visited.size} / ${zones.length} estaciones descubiertas`;list.replaceChildren();zones.forEach(([name],i)=>{const li=document.createElement('li');li.textContent=`${visited.has(i)?'✓':'○'} ${name}`;list.append(li);});}
  function update(){near=nearestStation(zones,player.position);button.hidden=!near;hint.textContent=near?`${near.name} · Pulsa E para explorar`:'Acércate a la entrada luminosa de una estación';}
- function open(){if(dialog.open||!near)return;clearKeys();lastFocus=document.activeElement;visited.add(near.index);renderProgress();const [title,description]=descriptions[near.index];dialog.style.setProperty('--accent','#'+near.color.toString(16).padStart(6,'0'));document.querySelector('#station-title').textContent=near.name;document.querySelector('#station-subtitle').textContent=title;document.querySelector('#station-description').textContent=description;dialog.showModal();}
+ function open(){if(dialog.open||!near)return;clearKeys();lastFocus=document.activeElement;visited.add(near.index);renderProgress();const data=portfolioData[near.index];const {title,description}=data;renderContent(data);dialog.style.setProperty('--accent','#'+near.color.toString(16).padStart(6,'0'));document.querySelector('#station-title').textContent=near.name;document.querySelector('#station-subtitle').textContent=title;document.querySelector('#station-description').textContent=description;dialog.showModal();}
  button.addEventListener('click',open);document.querySelector('#close-station').addEventListener('click',()=>dialog.close());dialog.addEventListener('close',()=>{clearKeys();if(lastFocus?.isConnected)lastFocus.focus();});
  addEventListener('keydown',e=>{if(e.key.toLowerCase()==='e'&&!e.repeat&&!dialog.open&&near){e.preventDefault();open();}});
  renderProgress();update();return {update,isOpen:()=>dialog.open};
